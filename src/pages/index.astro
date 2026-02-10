@@ -1,17 +1,52 @@
 ---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import MovingStrip from "../components/MovingStrip.astro";
+import Problema from "../components/Problema.astro";
+import Servicios from "../components/Servicios.astro";
+import Proceso from "../components/Proceso.astro";
+import Autoridad from "../components/Autoridad.astro";
+import FAQ from "../components/FAQ.astro";
+import ContactoSection from "../components/ContactoSection.astro";
+import { SITE_URL } from "../config";
 
+const schemaOrg = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "English That Works",
+      url: SITE_URL,
+      logo: new URL("/favicon.svg", SITE_URL).toString(),
+      description: "Capacitacion en ingles corporativo para empresas."
+    },
+    {
+      "@type": "Service",
+      serviceType: "Capacitacion en ingles corporativo",
+      provider: { "@type": "Organization", name: "English That Works" },
+      areaServed: "Latinoamerica",
+      offers: {
+        "@type": "Offer",
+        availability: "https://schema.org/InStock",
+        category: "B2B"
+      }
+    }
+  ]
+};
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout
+  title="Capacitacion en ingles corporativo para empresas"
+  description="Programas de ingles empresarial para equipos, coaching ejecutivo y reportes para RRHH."
+  canonical="/"
+>
+  <Hero />
+  <MovingStrip />
+  <Problema />
+  <Servicios />
+  <Proceso />
+  <Autoridad />
+  <FAQ />
+  <ContactoSection />
+  <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
+</Layout>

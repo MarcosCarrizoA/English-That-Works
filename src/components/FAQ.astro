@@ -1,0 +1,46 @@
+---
+const faqs = [
+  {
+    q: "Ofrecen clases online?",
+    a: "Si. Trabajamos online y tambien con formatos hibridos segun la necesidad de cada empresa."
+  },
+  {
+    q: "Como evaluan los niveles?",
+    a: "Comenzamos con un diagnostico por habilidades y objetivos para definir el plan ideal."
+  },
+  {
+    q: "Pueden adaptar contenido por industria?",
+    a: "Si. Personalizamos vocabulario, escenarios y casos para cada area de negocio."
+  },
+  {
+    q: "Cuantas personas por grupo?",
+    a: "Recomendamos grupos de 4 a 8 personas para maximizar practica e interaccion."
+  },
+  {
+    q: "Entregan reportes?",
+    a: "Si. Entregamos reportes periodicos de avance para RRHH y liderazgo."
+  }
+];
+---
+
+<section class="bg-[#f2efe6] text-[#123329]">
+  <div class="mx-auto w-full max-w-[88rem] px-4 py-12 sm:px-6 lg:px-10 md:py-16">
+    <h2 class="reveal font-serif text-4xl font-semibold sm:text-5xl">Preguntas frecuentes</h2>
+    <p class="reveal delay-1 mt-4 max-w-3xl text-lg text-[#62766d]">
+      Respuestas claras para que sepas como trabajamos con empresas.
+    </p>
+
+    <div class="mt-10 divide-y divide-[#d5dbd0]">
+      {faqs.map((item, index) => (
+        <details class="group reveal px-1 py-4" style={`animation-delay: ${120 + index * 70}ms`}>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-semibold">
+            {item.q}
+            <span class="text-2xl text-[#648278] transition group-open:rotate-45">+</span>
+          </summary>
+          <p class="max-w-4xl pt-3 text-base text-[#62766d]">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+

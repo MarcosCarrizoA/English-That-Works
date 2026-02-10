@@ -1,0 +1,59 @@
+---
+const services = [
+  {
+    label: "Grupal",
+    title: "Programas para equipos",
+    description: "Capacitacion grupal por nivel con grupos reducidos y enfoque practico."
+  },
+  {
+    label: "Individual",
+    title: "Coaching ejecutivo 1:1",
+    description: "Sesiones para liderazgo y roles clave con objetivos de negocio."
+  },
+  {
+    label: "Especializado",
+    title: "Ingles por industria",
+    description: "Contenidos especificos para ventas, IT, soporte y operaciones."
+  },
+  {
+    label: "Diagnostico",
+    title: "Placement y nivelacion",
+    description: "Evaluacion inicial para disenar rutas de aprendizaje correctas."
+  },
+  {
+    label: "Intensivo",
+    title: "Workshops tematicos",
+    description: "Talleres para reuniones, presentaciones, emails y negociaciones."
+  }
+];
+---
+
+<section class="border-y border-white/10 bg-[#0f4f43] text-[#f2efe6]">
+  <div class="mx-auto w-full max-w-[88rem] px-4 py-12 sm:px-6 lg:px-10 md:py-16">
+    <h2 class="reveal max-w-3xl font-serif text-4xl font-semibold leading-tight sm:text-5xl">
+      Soluciones que se adaptan a tu empresa.
+    </h2>
+
+    <div class="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-6">
+      {services.map((service, index) => (
+        <article
+          class:list={[
+            "group reveal rounded-3xl border border-white/15 bg-[#2b6457]/70 p-6 transition-all duration-300 hover:border-[#f26a45]/80 hover:bg-[#316d5f] xl:col-span-2",
+            index === 3 && "xl:col-start-2",
+            index === 4 && "xl:col-start-4"
+          ]}
+          style={`animation-delay: ${index * 90}ms`}
+        >
+          <div class="flex items-center justify-between">
+            <span class="rounded-full border border-transparent bg-white/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#cfd8cb] transition-all duration-300 group-hover:border-[#f7b298]/70 group-hover:bg-[#f26a45] group-hover:text-[#fff8ec]">
+              {service.label}
+            </span>
+          </div>
+          <h3 class="mt-5 font-serif text-3xl font-semibold leading-tight">{service.title}</h3>
+          <p class="mt-2 text-lg text-[#d2dbcd]">{service.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+

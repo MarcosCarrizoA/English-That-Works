@@ -1,0 +1,25 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="404 | Pagina no encontrada"
+  description="La pagina que buscas no existe o fue movida."
+  canonical="/404"
+  noindex={true}
+>
+  <section class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
+    <h1 class="text-4xl font-extrabold text-cyan-300 sm:text-5xl">404</h1>
+    <p class="mt-4 text-lg font-semibold">Pagina no encontrada</p>
+    <p class="mt-3 text-sm text-slate-300">
+      La URL que ingresaste no existe. Puedes volver a la home y continuar navegando.
+    </p>
+    <a
+      href="/"
+      class="mt-8 inline-flex min-h-11 items-center justify-center rounded-full bg-cyan-400 px-6 py-3 text-sm font-bold text-slate-900 transition hover:bg-cyan-300"
+    >
+      Ir al inicio
+    </a>
+  </section>
+</Layout>
+

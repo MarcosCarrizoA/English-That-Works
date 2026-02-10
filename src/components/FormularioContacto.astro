@@ -1,0 +1,128 @@
+---
+import { FORMSPREE_ENDPOINT } from "../config";
+---
+
+<section class="rounded-3xl border border-[#d0d7c8]/20 bg-[#f2efe6] p-5 text-[#11382d] sm:p-8">
+  <p class="mb-4 rounded-lg border border-[#f26a45]/30 bg-[#f26a45]/10 px-4 py-3 text-sm text-[#6f3b2d]">
+    Importante: no ofrecemos clases particulares, solo programas para empresas.
+  </p>
+
+  <form id="b2b-form" action={FORMSPREE_ENDPOINT} method="POST" class="grid gap-4 md:grid-cols-2">
+    <input type="hidden" name="_next" value="/gracias" />
+    <input type="hidden" name="_subject" value="Nuevo lead B2B - English That Works" />
+
+    <label class="flex flex-col gap-2 text-sm">
+      Nombre y apellido *
+      <input
+        class="min-h-11 rounded-lg border border-[#ced6c8] bg-white px-3 py-2 text-[#123329] placeholder:text-[#7e8f86]"
+        type="text"
+        name="nombre"
+        placeholder="Ej: Ana Gomez"
+        required
+      />
+    </label>
+
+    <label class="flex flex-col gap-2 text-sm">
+      Empresa *
+      <input
+        class="min-h-11 rounded-lg border border-[#ced6c8] bg-white px-3 py-2 text-[#123329] placeholder:text-[#7e8f86]"
+        type="text"
+        name="empresa"
+        placeholder="Ej: Acme SA"
+        required
+      />
+    </label>
+
+    <label class="flex flex-col gap-2 text-sm">
+      Rol *
+      <input
+        class="min-h-11 rounded-lg border border-[#ced6c8] bg-white px-3 py-2 text-[#123329] placeholder:text-[#7e8f86]"
+        type="text"
+        name="rol"
+        placeholder="Ej: HR Business Partner"
+        required
+      />
+    </label>
+
+    <label class="flex flex-col gap-2 text-sm">
+      Email corporativo *
+      <input
+        class="min-h-11 rounded-lg border border-[#ced6c8] bg-white px-3 py-2 text-[#123329] placeholder:text-[#7e8f86]"
+        type="email"
+        name="email"
+        placeholder="Ej: nombre@empresa.com"
+        required
+      />
+    </label>
+
+    <label class="flex flex-col gap-2 text-sm">
+      WhatsApp *
+      <input
+        class="min-h-11 rounded-lg border border-[#ced6c8] bg-white px-3 py-2 text-[#123329] placeholder:text-[#7e8f86]"
+        type="tel"
+        name="whatsapp"
+        placeholder="Ej: +54 9 11 1234-5678"
+        required
+      />
+    </label>
+
+    <label class="flex flex-col gap-2 text-sm">
+      Tamano del equipo *
+      <input
+        id="team-size"
+        class="min-h-11 rounded-lg border border-[#ced6c8] bg-white px-3 py-2 text-[#123329] placeholder:text-[#7e8f86]"
+        type="number"
+        min="1"
+        name="tamano_equipo"
+        placeholder="Ej: 20"
+        required
+      />
+    </label>
+
+    <label class="md:col-span-2 flex flex-col gap-2 text-sm">
+      Objetivo principal *
+      <textarea
+        id="goal"
+        class="min-h-32 rounded-lg border border-[#ced6c8] bg-white px-3 py-2 text-[#123329] placeholder:text-[#7e8f86]"
+        name="objetivo"
+        placeholder="Ej: mejorar fluidez para reuniones con clientes internacionales"
+        required
+      ></textarea>
+    </label>
+
+    <button
+      class="md:col-span-2 inline-flex min-h-11 items-center justify-center rounded-2xl bg-[#f26a45] px-6 py-3 text-sm font-bold text-[#fff8ec] transition hover:bg-[#ff7d5c]"
+      type="submit"
+    >
+      Enviar solicitud
+    </button>
+  </form>
+</section>
+
+<script>
+  const form = document.getElementById("b2b-form");
+  const teamSize = document.getElementById("team-size");
+  const goal = document.getElementById("goal");
+
+  if (form && teamSize instanceof HTMLInputElement && goal instanceof HTMLTextAreaElement) {
+    form.addEventListener("submit", (event) => {
+      const sizeValue = Number(teamSize.value);
+      if (!Number.isInteger(sizeValue) || sizeValue < 1) {
+        teamSize.setCustomValidity("Ingresa un tamano de equipo valido.");
+        teamSize.reportValidity();
+        event.preventDefault();
+        return;
+      }
+      teamSize.setCustomValidity("");
+
+      if (goal.value.trim().length < 20) {
+        goal.setCustomValidity("Describe tu objetivo con al menos 20 caracteres.");
+        goal.reportValidity();
+        event.preventDefault();
+        return;
+      }
+      goal.setCustomValidity("");
+    });
+  }
+</script>
+

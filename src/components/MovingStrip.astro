@@ -1,0 +1,80 @@
+---
+const words = ["Reuniones", "Emails", "Presentaciones", "Reportes"];
+/* Repetimos las palabras muchas veces dentro de cada grupo
+   para que SIEMPRE sobren del viewport, en cualquier pantalla. */
+const repeated = [...words, ...words, ...words, ...words, ...words, ...words];
+---
+
+<section class="border-y border-white/15 bg-[#1c5b4e]/80 py-5 overflow-hidden select-none">
+  <div class="marquee-track">
+    <!-- Grupo A -->
+    <div class="marquee-group" aria-hidden="false">
+      {repeated.map((w) => (
+        <span class="marquee-item">{w}</span>
+        <span class="marquee-dot" aria-hidden="true">·</span>
+      ))}
+    </div>
+    <!-- Grupo B (clon para loop seamless) -->
+    <div class="marquee-group" aria-hidden="true">
+      {repeated.map((w) => (
+        <span class="marquee-item">{w}</span>
+        <span class="marquee-dot" aria-hidden="true">·</span>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: strip-scroll 40s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0;
+  }
+
+  .marquee-item {
+    font-size: 0.825rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #d2dbcd;
+    white-space: nowrap;
+    padding: 0 0.75rem;
+  }
+
+  .marquee-dot {
+    color: #90a497;
+    font-size: 1.25rem;
+    line-height: 1;
+    padding: 0 0.5rem;
+  }
+
+  @keyframes strip-scroll {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      /* movemos exactamente el ancho de UN grupo → loop perfecto */
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @media (min-width: 640px) {
+    .marquee-item {
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none !important;
+    }
+  }
+</style>
