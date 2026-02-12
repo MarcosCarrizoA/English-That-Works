@@ -1,3 +1,6 @@
+---
+import { WHATSAPP_ANDREA, WHATSAPP_SANDRA } from "../config";
+---
 <section id="nosotros" class="border-y border-white/10 bg-[#0f4f43] text-[#f2efe6]">
   <div class="mx-auto w-full max-w-[88rem] px-4 py-12 sm:px-6 lg:px-10 md:py-16">
     <p class="reveal text-xs font-semibold uppercase tracking-[0.16em] text-[#cfd8cb]">Nosotras</p>
@@ -10,34 +13,62 @@
     </p>
 
     <div class="mt-10 grid gap-6 md:grid-cols-2">
-      <article class="reveal rounded-3xl border border-white/15 bg-[#2b6457]/70 p-6">
-        <div class="relative mx-auto aspect-[5/4] w-full max-w-[20rem] overflow-hidden rounded-2xl border border-[#89a398] bg-gradient-to-br from-[#3a7768] to-[#2b6356]">
-          <div class="absolute inset-0 opacity-20 [background-image:linear-gradient(to_right,#dfe5d61f_1px,transparent_1px),linear-gradient(to_bottom,#dfe5d61f_1px,transparent_1px)] [background-size:34px_34px]"></div>
-          <div class="absolute inset-0 flex items-center justify-center">
-            <div class="h-24 w-24 rounded-full border border-[#b0c0b6] bg-white/10"></div>
-          </div>
-          <p class="absolute bottom-3 left-3 rounded-full border border-[#a8b8ae] bg-black/20 px-3 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-[#e0e8dd]">
-            Placeholder foto
-          </p>
+      <article class="reveal rounded-3xl border border-white/15 p-6">
+        <div class="relative mx-auto aspect-square w-full max-w-[14rem] overflow-hidden rounded-full border border-[#89a398]">
+          <img
+            src="/AndreaPicture.webp"
+            alt="Andrea Rapolla - Profesora de inglés"
+            class="h-full w-full object-cover"
+            width="320"
+            height="256"
+            loading="lazy"
+          />
         </div>
-        <h3 class="mt-5 font-serif text-3xl font-semibold">Nombre profesora 1</h3>
-        <p class="mt-2 text-base text-[#d2dbcd]">Lic. en Inglés | +10 años de experiencia</p>
-        <p class="mt-2 text-base text-[#d2dbcd]">Especialidad: reuniones ejecutivas, presentaciones y feedback.</p>
+        <h3 class="mt-5 font-serif text-3xl font-semibold">Andrea Rapolla</h3>
+        <p class="mt-2 text-base text-[#d2dbcd]">Profesora de Inglés | +10 años de experiencia</p>
+        <p class="mt-2 text-base text-[#d2dbcd]">
+          Más de 10 años en la enseñanza del idioma en todas las edades y con diferentes propósitos.
+        </p>
+        <a
+          href={WHATSAPP_ANDREA}
+          target="_blank"
+          rel="noreferrer"
+          class="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white shadow-md transition hover:brightness-110"
+        >
+          <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          WhatsApp
+        </a>
       </article>
 
-      <article class="reveal delay-1 rounded-3xl border border-white/15 bg-[#2b6457]/70 p-6">
-        <div class="relative mx-auto aspect-[5/4] w-full max-w-[20rem] overflow-hidden rounded-2xl border border-[#89a398] bg-gradient-to-br from-[#3a7768] to-[#2b6356]">
-          <div class="absolute inset-0 opacity-20 [background-image:linear-gradient(to_right,#dfe5d61f_1px,transparent_1px),linear-gradient(to_bottom,#dfe5d61f_1px,transparent_1px)] [background-size:34px_34px]"></div>
-          <div class="absolute inset-0 flex items-center justify-center">
-            <div class="h-24 w-24 rounded-full border border-[#b0c0b6] bg-white/10"></div>
-          </div>
-          <p class="absolute bottom-3 left-3 rounded-full border border-[#a8b8ae] bg-black/20 px-3 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-[#e0e8dd]">
-            Placeholder foto
-          </p>
+      <article class="reveal delay-1 rounded-3xl border border-white/15 p-6">
+        <div class="relative mx-auto aspect-square w-full max-w-[14rem] overflow-hidden rounded-full border border-[#89a398]">
+          <img
+            src="/SandraPicture.webp"
+            alt="Sandra C. Gallardi - Profesora de inglés y abogada"
+            class="h-full w-full object-cover"
+            width="320"
+            height="256"
+            loading="lazy"
+          />
         </div>
-        <h3 class="mt-5 font-serif text-3xl font-semibold">Nombre profesora 2</h3>
-        <p class="mt-2 text-base text-[#d2dbcd]">Prof. de Inglés | +8 años de experiencia</p>
-        <p class="mt-2 text-base text-[#d2dbcd]">Especialidad: comunicación comercial, emails y negociaciones.</p>
+        <h3 class="mt-5 font-serif text-3xl font-semibold">Sandra C. Gallardi</h3>
+        <p class="mt-2 text-base text-[#d2dbcd]">Profesora de Inglés y Abogada | +10 años de experiencia</p>
+        <p class="mt-2 text-base text-[#d2dbcd]">
+          Más de 10 años en la enseñanza del idioma en todas las edades y con diferentes propósitos.
+        </p>
+        <a
+          href={WHATSAPP_SANDRA}
+          target="_blank"
+          rel="noreferrer"
+          class="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white shadow-md transition hover:brightness-110"
+        >
+          <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          WhatsApp
+        </a>
       </article>
     </div>
   </div>

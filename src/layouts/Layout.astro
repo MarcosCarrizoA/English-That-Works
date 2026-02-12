@@ -1,5 +1,6 @@
 ---
 import SEO from "../components/SEO.astro";
+import { CONTACT_EMAIL } from "../config";
 import "../styles/global.css";
 
 interface Props {
@@ -22,7 +23,7 @@ const year = new Date().getFullYear();
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <SEO
-      title={title}
+      title="English That Works"
       description={description}
       canonical={canonical}
       noindex={noindex}
@@ -31,10 +32,14 @@ const year = new Date().getFullYear();
   <body class="bg-[#0f4f43] text-[#f2efe6] antialiased">
     <header class="z-40 py-3">
       <div class="mx-auto flex w-full max-w-[88rem] items-center justify-between rounded-2xl border border-white/15 bg-[#114f43] px-4 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.22)] sm:px-6 lg:px-10">
-        <a href="/#inicio" class="flex items-center gap-3 text-[#f2efe6]">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#8ea99e] bg-[#2a6256] text-[10px] font-semibold uppercase tracking-[0.12em] text-[#dce4d8]">
-            Logo
-          </span>
+        <a href="/" class="flex items-center gap-3 text-[#f2efe6]">
+          <img
+            src="/EnglishThatWorksLogo.png"
+            alt="English That Works"
+            class="h-12 w-auto object-contain"
+            width="144"
+            height="48"
+          />
           <span class="text-sm font-semibold tracking-wide sm:text-base">English That Works</span>
         </a>
 
@@ -47,9 +52,12 @@ const year = new Date().getFullYear();
           Menu
         </button>
 
-        <nav class="hidden items-center gap-6 rounded-full border border-white/10 bg-white/5 px-4 py-2 md:flex">
-          <a href="/#inicio" class="text-sm hover:text-white">Inicio</a>
+        <nav class="hidden items-center gap-4 rounded-full border border-white/10 bg-white/5 px-4 py-2 md:flex">
+          <a href="/#problema" class="text-sm hover:text-white">Problema</a>
+          <a href="/#servicios" class="text-sm hover:text-white">Servicios</a>
+          <a href="/#proceso" class="text-sm hover:text-white">Proceso</a>
           <a href="/#nosotros" class="text-sm hover:text-white">Nosotros</a>
+          <a href="/#faq" class="text-sm hover:text-white">FAQ</a>
           <a
             href="/#contacto"
             class="rounded-full bg-[#f26a45] px-4 py-2 text-sm font-semibold text-[#fff9ef] transition hover:bg-[#ff7c5b]"
@@ -61,8 +69,11 @@ const year = new Date().getFullYear();
 
       <nav id="mobile-nav" class="hidden mt-2 rounded-xl border border-white/10 bg-[#114f43]/90 px-4 py-4 md:hidden">
         <div class="mx-auto flex w-full max-w-[88rem] flex-col gap-4 px-0 lg:px-10">
-          <a href="/#inicio" class="text-sm hover:text-white">Inicio</a>
+          <a href="/#problema" class="text-sm hover:text-white">Problema</a>
+          <a href="/#servicios" class="text-sm hover:text-white">Servicios</a>
+          <a href="/#proceso" class="text-sm hover:text-white">Proceso</a>
           <a href="/#nosotros" class="text-sm hover:text-white">Nosotros</a>
+          <a href="/#faq" class="text-sm hover:text-white">FAQ</a>
           <a
             href="/#contacto"
             class="inline-flex w-fit rounded-full bg-[#f26a45] px-4 py-2 text-sm font-semibold text-[#fff9ef] transition hover:bg-[#ff7c5b]"
@@ -87,12 +98,8 @@ const year = new Date().getFullYear();
           </p>
         </div>
         <div class="text-sm text-[#d8dbd2] md:justify-self-end">
-          <p>Contacto comercial: hola@englishthatworks.com</p>
-          <p class="mt-2">Horario: Lunes a Viernes, 9:00 - 18:00</p>
-          <p class="mt-4 text-xs text-[#c3c8be]">
-            &copy; {year} - English That Works |
-            <a href="/privacidad" class="ml-1 underline hover:text-white">Política de privacidad</a>
-          </p>
+          <p>Contacto comercial: <a href={`mailto:${CONTACT_EMAIL}`} class="underline hover:text-white">{CONTACT_EMAIL}</a></p>
+          <p class="mt-4 text-xs text-[#c3c8be]">&copy; {year} - English That Works</p>
         </div>
       </div>
     </footer>

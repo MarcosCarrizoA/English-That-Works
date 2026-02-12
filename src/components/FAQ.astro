@@ -1,8 +1,8 @@
 ---
 const faqs = [
   {
-    q: "¿Ofrecen clases online?",
-    a: "Sí. Trabajamos online y también con formatos híbridos según la necesidad de cada empresa."
+    q: "¿Las clases son presenciales o virtuales? ¿En qué zonas trabajan?",
+    a: "Depende de la ubicación: en el Partido de Escobar y aledaños ofrecemos modalidad presencial o semi-presencial. Para el resto del país y países limítrofes, trabajamos 100% virtual."
   },
   {
     q: "¿Cómo evalúan los niveles?",
@@ -23,7 +23,7 @@ const faqs = [
 ];
 ---
 
-<section class="bg-[#f2efe6] text-[#123329]">
+<section id="faq" class="bg-[#f2efe6] text-[#123329]">
   <div class="mx-auto w-full max-w-[88rem] px-4 py-12 sm:px-6 lg:px-10 md:py-16">
     <h2 class="reveal font-serif text-4xl font-semibold sm:text-5xl">Preguntas frecuentes</h2>
     <p class="reveal delay-1 mt-4 max-w-3xl text-lg text-[#62766d]">
@@ -32,15 +32,44 @@ const faqs = [
 
     <div class="mt-10 divide-y divide-[#d5dbd0]">
       {faqs.map((item, index) => (
-        <details class="group reveal px-1 py-4" style={`animation-delay: ${120 + index * 70}ms`}>
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-semibold">
+        <details class="faq-details group reveal px-1 py-4" style={`animation-delay: ${120 + index * 70}ms`}>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-semibold transition-colors hover:text-[#15352d]">
             {item.q}
-            <span class="text-2xl text-[#648278] transition group-open:rotate-45">+</span>
+            <span class="faq-icon shrink-0 text-2xl text-[#648278] transition-transform duration-300 ease-out">+</span>
           </summary>
-          <p class="max-w-4xl pt-3 text-base text-[#62766d]">{item.a}</p>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p class="max-w-4xl pt-3 text-base text-[#62766d]">{item.a}</p>
+            </div>
+          </div>
         </details>
       ))}
     </div>
   </div>
 </section>
+
+<style>
+  .faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s ease-out;
+  }
+  .faq-details[open] .faq-answer {
+    grid-template-rows: 1fr;
+  }
+  .faq-answer-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .faq-answer-inner > p {
+    opacity: 0;
+    transition: opacity 0.3s ease-out 0.05s;
+  }
+  .faq-details[open] .faq-answer-inner > p {
+    opacity: 1;
+  }
+  .faq-details[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+</style>
 
