@@ -66,8 +66,8 @@ import { FORMSPREE_ENDPOINT } from "../config";
       />
     </label>
 
-    <label class="flex flex-col gap-2 text-sm">
-      Tamano del equipo *
+      <label class="flex flex-col gap-2 text-sm">
+      Tamaño del equipo *
       <input
         id="team-size"
         class="min-h-11 rounded-lg border border-[#ced6c8] bg-white px-3 py-2 text-[#123329] placeholder:text-[#7e8f86]"
@@ -108,7 +108,7 @@ import { FORMSPREE_ENDPOINT } from "../config";
     form.addEventListener("submit", (event) => {
       const sizeValue = Number(teamSize.value);
       if (!Number.isInteger(sizeValue) || sizeValue < 1) {
-        teamSize.setCustomValidity("Ingresa un tamano de equipo valido.");
+        teamSize.setCustomValidity("Ingresa un tamaño de equipo válido.");
         teamSize.reportValidity();
         event.preventDefault();
         return;
