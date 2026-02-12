@@ -1,5 +1,7 @@
 ---
-import { FORMSPREE_ENDPOINT } from "../config";
+import { FORMSPREE_ENDPOINT, SITE_URL } from "../config";
+
+const thanksUrl = new URL("/gracias", SITE_URL).toString();
 ---
 
 <section class="rounded-3xl border border-[#d0d7c8]/20 bg-[#f2efe6] p-5 text-[#11382d] sm:p-8">
@@ -8,7 +10,7 @@ import { FORMSPREE_ENDPOINT } from "../config";
   </p>
 
   <form id="b2b-form" action={FORMSPREE_ENDPOINT} method="POST" class="grid gap-4 md:grid-cols-2">
-    <input type="hidden" name="_next" value="/gracias" />
+    <input type="hidden" name="_next" value={thanksUrl} />
     <input type="hidden" name="_subject" value="Nuevo lead B2B - English That Works" />
 
     <label class="flex flex-col gap-2 text-sm">
@@ -66,7 +68,7 @@ import { FORMSPREE_ENDPOINT } from "../config";
       />
     </label>
 
-      <label class="flex flex-col gap-2 text-sm">
+    <label class="flex flex-col gap-2 text-sm">
       Tamaño del equipo *
       <input
         id="team-size"
@@ -105,23 +107,46 @@ import { FORMSPREE_ENDPOINT } from "../config";
   const goal = document.getElementById("goal");
 
   if (form && teamSize instanceof HTMLInputElement && goal instanceof HTMLTextAreaElement) {
-    form.addEventListener("submit", (event) => {
-      const sizeValue = Number(teamSize.value);
-      if (!Number.isInteger(sizeValue) || sizeValue < 1) {
-        teamSize.setCustomValidity("Ingresa un tamaño de equipo válido.");
-        teamSize.reportValidity();
-        event.preventDefault();
-        return;
-      }
-      teamSize.setCustomValidity("");
+    const sizeInput = teamSize as HTMLInputElement;
+    const goalInput = goal as HTMLTextAreaElement;
 
-      if (goal.value.trim().length < 20) {
-        goal.setCustomValidity("Describe tu objetivo con al menos 20 caracteres.");
-        goal.reportValidity();
+    function checkGoal() {
+      if (goalInput.value.trim().length >= 20) {
+        goalInput.setCustomValidity("");
+      } else {
+        goalInput.setCustomValidity("Describe tu objetivo con al menos 20 caracteres.");
+      }
+    }
+    function checkTeamSize() {
+      const n = Number(sizeInput.value);
+      if (Number.isInteger(n) && n >= 1) {
+        sizeInput.setCustomValidity("");
+      } else {
+        sizeInput.setCustomValidity("Ingresa un tamaño de equipo válido.");
+      }
+    }
+
+    goalInput.addEventListener("input", checkGoal);
+    goalInput.addEventListener("blur", checkGoal);
+    sizeInput.addEventListener("input", checkTeamSize);
+
+    form.addEventListener("submit", (event) => {
+      const sizeValue = Number(sizeInput.value);
+      if (!Number.isInteger(sizeValue) || sizeValue < 1) {
+        sizeInput.setCustomValidity("Ingresa un tamaño de equipo válido.");
+        sizeInput.reportValidity();
         event.preventDefault();
         return;
       }
-      goal.setCustomValidity("");
+      sizeInput.setCustomValidity("");
+
+      if (goalInput.value.trim().length < 20) {
+        goalInput.setCustomValidity("Describe tu objetivo con al menos 20 caracteres.");
+        goalInput.reportValidity();
+        event.preventDefault();
+        return;
+      }
+      goalInput.setCustomValidity("");
     });
   }
 </script>
